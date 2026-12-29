@@ -189,7 +189,7 @@ const MIME: Record<string, string> = {
   html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', wasm: 'application/wasm', woff2: 'font/woff2', svg: 'image/svg+xml', json: 'application/json',
   png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', avif: 'image/avif',
 };
-const CSP = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' tl: blob: data:; connect-src 'self' tl: blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'";
+const CSP = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' tl: blob: data:; connect-src 'self' tl: blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'";
 
 async function serve(req: Request, library: LibraryService, images: Images): Promise<Response> {
   const headers = { 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff' };
