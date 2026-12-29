@@ -48,6 +48,8 @@ try {
     await page.getByText(/own folder/).waitFor();
     await shot('1-setup');
     await t.fill(textures); await m.fill(models); await go.click();
+    // The grid only builds the cards in view; small ones make every asset fit, whatever the order.
+    await page.getByLabel('Thumbnail size').fill('130');
     await card('Bricks058').waitFor();
   });
   await step('thumbnails for every kind of texture', async () => {
