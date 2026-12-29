@@ -1,0 +1,18 @@
+appId: com.trendlinepros.texturelibrary
+productName: Texture Library
+directories: { output: release, buildResources: build }
+files: [dist/**, package.json]
+# The MCP bridge runs outside the archive; sharp loads native libraries.
+asarUnpack: [dist/main/mcp-bridge.cjs, '**/node_modules/sharp/**', '**/node_modules/@img/**']
+electronLanguages: [en-US]
+npmRebuild: false
+win:
+  target: [{ target: nsis, arch: [x64] }]
+  icon: build/icon.png
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  # No version in the name, so the "latest" download link never changes.
+  artifactName: Texture-Library-Setup.${ext}
+publish: { provider: github, owner: trendlinepros-afk, repo: Texture-Library }
